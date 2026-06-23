@@ -1,0 +1,26 @@
+import pandas as pd
+
+def clean_data(input_filename, output_filename):
+    """
+    Reads a CSV, removes rows with missing values, 
+    and saves the cleaned data.
+    """
+    try:
+        # Load the raw data
+        df = pd.read_csv(input_filename)
+        print(f"Loaded {len(df)} rows.")
+
+        # Remove rows with missing values (NaN)
+        df_cleaned = df.dropna()
+        
+        # Save the result
+        df_cleaned.to_csv(output_filename, index=False)
+        print(f"Data cleaned! Saved to {output_filename} with {len(df_cleaned)} rows.")
+        
+    except Exception as e:
+        print(f"An error occurred: {e}")
+
+if __name__ == "__main__":
+    # Here you would typically define your file paths
+    # clean_data('raw_data.csv', 'cleaned_data.csv')
+    pass
